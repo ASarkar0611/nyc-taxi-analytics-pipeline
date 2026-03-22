@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: stg_trips
+    description: "Cleaned and standardized NYC Yellow Taxi trip records. 
+                  Filtered to remove data quality issues."
+    columns:
+      - name: pickup_datetime
+        description: "Timestamp when the meter started"
+        tests:
+          - not_null
+
+      - name: dropoff_datetime
+        description: "Timestamp when the meter stopped"
+        tests:
+          - not_null
+
+      - name: pickup_location_id
+        description: "Pickup zone ID - foreign key to stg_zones"
+        tests:
+          - not_null
+
+      - name: dropoff_location_id
+        description: "Dropoff zone ID - foreign key to stg_zones"
+        tests:
+          - not_null
+
+      - name: trip_distance
+        description: "Trip distance in miles"
+        tests:
+          - not_null
+
+      - name: fare_amount
+        description: "Base fare amount in USD"
+        tests:
+          - not_null
+
+      - name: total_amount
+        description: "Total amount charged to passenger in USD"
+        tests:
+          - not_null
+
+      - name: vendor_id
+        description: "Taxi technology vendor ID"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2]
+
+      - name: payment_type
+        description: "Payment method used"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4, 5]
+
+  - name: stg_zones
+    description: "NYC Taxi Zone lookup table. 
+                  Maps location IDs to borough and zone names."
+    columns:
+      - name: location_id
+        description: "Unique zone identifier - primary key"
+        tests:
+          - not_null
+          - unique
+
+      - name: borough
+        description: "NYC borough name"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Manhattan', 'Brooklyn', 'Queens', 'Bronx', 
+                       'Staten Island', 'EWR']
+
+      - name: zone_name
+        description: "Specific zone name within borough"
+        tests:
+          - not_null

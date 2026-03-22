@@ -1,0 +1,37 @@
+# Virtual environment
+venv/
+
+# Raw data files (too large for GitHub)
+data/
+
+# DuckDB database (rebuilt from source)
+*.duckdb
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# dbt target folder (generated files)
+taxi_pipeline/target/
+taxi_pipeline/dbt_packages/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Tableau workbook (published to Tableau Public instead)
+*.twb
+*.twbx
+
+# Logs
+logs/
+
+# Unwanted files
+taxi_duckdb
+taxi_pipeline/Untitled.ipynb
+
+# Tableau CSV exports (too large, recreated by running pipeline)
+outputs/tableau/fct_trips_sample.csv
